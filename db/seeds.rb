@@ -14,6 +14,12 @@ user2 = User.find_or_create_by!(email: "bob@example.com") do |u|
   u.password_confirmation = "password123"
 end
 
+user3 = User.find_or_create_by!(email: "test01@example.com") do |u|
+  u.name = "テスト01"
+  u.password = "password--"
+  u.password_confirmation = "password--"
+end
+
 puts "Created users: #{User.count}"
 
 # タスクを作成
