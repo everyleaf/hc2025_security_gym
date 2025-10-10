@@ -48,4 +48,35 @@
   <% elsif params[:q].present? %>
     <p style="margin-top: 1rem; color: #666;">検索結果が見つかりませんでした。</p>
   <% end %>
+
+  <!-- 答案セクション -->
+  <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #e0e0e0;">
+    <button
+      id="answer-toggle"
+      onclick="toggleAnswer()"
+      style="background: #4caf50; color: white; border: none; padding: 0.75rem 1.5rem; cursor: pointer; border-radius: 4px; font-size: 1rem; font-weight: bold;">
+      📖 答えを見る
+    </button>
+
+    <div id="answer-content" style="display: none;">
+      <%= render "practices/practice11/answer" %>
+    </div>
+  </div>
+
+  <script>
+    function toggleAnswer() {
+      const content = document.getElementById('answer-content');
+      const button = document.getElementById('answer-toggle');
+
+      if (content.style.display === 'none') {
+        content.style.display = 'block';
+        button.textContent = '📖 答えを隠す';
+        button.style.background = '#757575';
+      } else {
+        content.style.display = 'none';
+        button.textContent = '📖 答えを見る';
+        button.style.background = '#4caf50';
+      }
+    }
+  </script>
 </div>
