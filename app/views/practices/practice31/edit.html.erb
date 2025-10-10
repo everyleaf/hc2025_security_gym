@@ -1,0 +1,32 @@
+<div style="max-width: 600px; margin: 0 auto;">
+  <div style="margin-bottom: 2rem;">
+    <%= link_to "← タスク一覧に戻る", practices_3_1_path, style: "color: #2196f3; text-decoration: none;" %>
+  </div>
+
+  <h2 style="color: #333;">タスクを編集</h2>
+
+  <%= form_with model: @task, url: practices_3_1_update_path(@task), method: :patch, local: true do |f| %>
+    <% if @task.errors.any? %>
+      <div style="background: #f44336; color: white; padding: 1rem; margin-bottom: 1rem; border-radius: 4px;">
+        <h4 style="margin: 0 0 0.5rem 0;"><%= pluralize(@task.errors.count, "個のエラー") %>があります:</h4>
+        <ul style="margin: 0; padding-left: 1.5rem;">
+          <% @task.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div style="margin-bottom: 1rem;">
+      <%= f.label :title, "タイトル", style: "display: block; margin-bottom: 0.5rem; font-weight: bold;" %>
+      <%= f.text_field :title, style: "width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" %>
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+      <%= f.label :description, "説明", style: "display: block; margin-bottom: 0.5rem; font-weight: bold;" %>
+      <%= f.text_area :description, rows: 5, style: "width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" %>
+    </div>
+
+    <%= f.submit "更新", style: "background: #2196f3; color: white; border: none; padding: 0.75rem 1.5rem; cursor: pointer; border-radius: 4px;" %>
+  <% end %>
+</div>

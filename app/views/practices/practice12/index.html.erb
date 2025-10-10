@@ -1,0 +1,37 @@
+<div style="max-width: 800px; margin: 0 auto;">
+  <div style="margin-bottom: 2rem;">
+    <%= link_to "← 演習一覧に戻る", practices_path, style: "color: #2196f3; text-decoration: none;" %>
+  </div>
+
+  <h2 style="color: #333;">演習 1-2: Cross-Site Scripting (XSS)</h2>
+
+  <div style="background: #fff3cd; padding: 1rem; border-radius: 4px; margin-bottom: 2rem;">
+    <h3 style="margin-top: 0;">🎯 学習目標</h3>
+    <p>タスク一覧における XSS の脆弱性を理解し、修正する</p>
+    <p><strong>修正対象:</strong> <code>app/views/practices/practice_1_2/index.html.erb</code></p>
+  </div>
+
+  <div style="background: #f8d7da; padding: 1rem; border-radius: 4px; margin-bottom: 2rem;">
+    <h3 style="margin-top: 0;">⚠️ 脆弱性</h3>
+    <p>このタスク一覧は <code>html_safe</code> を使用しており、XSS 攻撃を受ける可能性があります。</p>
+    <p><strong>試してみよう:</strong> タスクのタイトルに <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> を入力してみてください。</p>
+  </div>
+
+  <div style="margin-bottom: 2rem;">
+    <%= link_to "新しいタスクを作成", practices_1_2_new_path,
+        style: "background: #4caf50; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px; display: inline-block;" %>
+  </div>
+
+  <h3>あなたのタスク一覧</h3>
+  <% if @tasks.any? %>
+    <% @tasks.each do |task| %>
+      <div style="border: 1px solid #ddd; padding: 1rem; margin-bottom: 0.5rem; border-radius: 4px; background: white;">
+        <%# 脆弱性: html_safeを使用してHTMLエスケープを無効化 %>
+        <h4 style="margin: 0 0 0.5rem 0;"><%= task.title.html_safe %></h4>
+        <p style="margin: 0; color: #666;"><%= task.description.html_safe %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p style="color: #666;">タスクがまだありません。新しいタスクを作成してください。</p>
+  <% end %>
+</div>

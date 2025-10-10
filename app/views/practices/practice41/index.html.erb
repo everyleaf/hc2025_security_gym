@@ -1,0 +1,48 @@
+<div style="max-width: 600px; margin: 0 auto;">
+  <div style="margin-bottom: 2rem;">
+    <%= link_to "← 演習一覧に戻る", practices_path, style: "color: #2196f3; text-decoration: none;" %>
+  </div>
+
+  <h2 style="color: #333;">演習 4-1: CSRF保護の不備</h2>
+
+  <div style="background: #fff3cd; padding: 1rem; border-radius: 4px; margin-bottom: 2rem;">
+    <h3 style="margin-top: 0;">🎯 学習目標</h3>
+    <p>ログイン・ログアウトにおけるCSRF保護の不備を理解し、修正する</p>
+    <p><strong>修正対象:</strong> <code>app/controllers/practices/practice_4_1_controller.rb</code></p>
+  </div>
+
+  <div style="background: #f8d7da; padding: 1rem; border-radius: 4px; margin-bottom: 2rem;">
+    <h3 style="margin-top: 0;">⚠️ 脆弱性</h3>
+    <p>このログイン・ログアウト機能は <code>skip_forgery_protection</code> を使用しており、CSRF攻撃を受ける可能性があります。</p>
+    <p><strong>試してみよう:</strong> 外部サイトから自動的にログアウトさせるHTMLを作成してみてください。</p>
+  </div>
+
+  <% if logged_in? %>
+    <div style="background: #e8f5e9; padding: 1rem; border-radius: 4px; margin-bottom: 2rem;">
+      <p style="margin: 0;">現在ログイン中: <strong><%= current_user.name %></strong></p>
+    </div>
+
+    <h3>ログアウト</h3>
+    <%= button_to "ログアウト", practices_4_1_logout_path, method: :delete,
+        style: "background: #f44336; color: white; border: none; padding: 0.75rem 1.5rem; cursor: pointer; border-radius: 4px; width: 100%;" %>
+  <% else %>
+    <h3>ログイン</h3>
+    <%= form_with url: practices_4_1_login_path, method: :post, local: true do |f| %>
+      <div style="margin-bottom: 1rem;">
+        <%= f.label :email, "メールアドレス", style: "display: block; margin-bottom: 0.5rem; font-weight: bold;" %>
+        <%= f.email_field :email, style: "width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" %>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <%= f.label :password, "パスワード", style: "display: block; margin-bottom: 0.5rem; font-weight: bold;" %>
+        <%= f.password_field :password, style: "width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" %>
+      </div>
+
+      <%= f.submit "ログイン", style: "background: #2196f3; color: white; border: none; padding: 0.75rem 1.5rem; cursor: pointer; border-radius: 4px; width: 100%;" %>
+    <% end %>
+
+    <p style="margin-top: 2rem; text-align: center; color: #666;">
+      アカウントをお持ちでない場合は、演習 2-1 でユーザー登録してください。
+    </p>
+  <% end %>
+</div>

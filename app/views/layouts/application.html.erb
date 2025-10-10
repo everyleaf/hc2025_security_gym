@@ -25,14 +25,14 @@
   <body>
     <header style="background: #333; color: white; padding: 1rem;">
       <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
-        <h1 style="margin: 0;"><%= link_to "Security Gym タスク管理", root_path, style: "color: white; text-decoration: none;" %></h1>
+        <h1 style="margin: 0;"><%= link_to "Security Gym", root_path, style: "color: white; text-decoration: none;" %></h1>
         <div>
           <% if logged_in? %>
             <span style="margin-right: 1rem;">ようこそ、<%= current_user.name %>さん</span>
-            <%= button_to "ログアウト", logout_path, method: :delete, style: "background: #f44336; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer;" %>
+            <%= link_to "演習 4-1 (ログアウト)", practices_4_1_path, style: "color: white; margin-left: 1rem;" %>
           <% else %>
-            <%= link_to "ログイン", login_path, style: "color: white; margin-right: 1rem;" %>
-            <%= link_to "新規登録", new_user_path, style: "color: white;" %>
+            <%= link_to "演習 4-1 (ログイン)", practices_4_1_path, style: "color: white; margin-right: 1rem;" %>
+            <%= link_to "演習 2-1 (ユーザー登録)", practices_2_1_path, style: "color: white;" %>
           <% end %>
         </div>
       </nav>

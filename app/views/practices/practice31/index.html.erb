@@ -1,0 +1,42 @@
+<div style="max-width: 800px; margin: 0 auto;">
+  <div style="margin-bottom: 2rem;">
+    <%= link_to "← 演習一覧に戻る", practices_path, style: "color: #2196f3; text-decoration: none;" %>
+  </div>
+
+  <h2 style="color: #333;">演習 3-1: 認可の欠如 (Broken Access Control)</h2>
+
+  <div style="background: #fff3cd; padding: 1rem; border-radius: 4px; margin-bottom: 2rem;">
+    <h3 style="margin-top: 0;">🎯 学習目標</h3>
+    <p>タスク編集・削除における認可チェックの欠如を理解し、修正する</p>
+    <p><strong>修正対象:</strong> <code>app/controllers/practices/practice_3_1_controller.rb</code></p>
+  </div>
+
+  <div style="background: #f8d7da; padding: 1rem; border-radius: 4px; margin-bottom: 2rem;">
+    <h3 style="margin-top: 0;">⚠️ 脆弱性</h3>
+    <p>このタスク編集・削除機能は認可チェックがなく、他人のタスクを編集・削除できてしまいます。</p>
+    <p><strong>試してみよう:</strong> 複数のユーザーでログインし、URLを直接操作して他人のタスクを編集してみてください。</p>
+  </div>
+
+  <div style="margin-bottom: 2rem;">
+    <%= link_to "新しいタスクを作成", practices_3_1_new_path,
+        style: "background: #4caf50; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px; display: inline-block;" %>
+  </div>
+
+  <h3>あなたのタスク一覧</h3>
+  <% if @tasks.any? %>
+    <% @tasks.each do |task| %>
+      <div style="border: 1px solid #ddd; padding: 1rem; margin-bottom: 0.5rem; border-radius: 4px; background: white;">
+        <h4 style="margin: 0 0 0.5rem 0;"><%= task.title %></h4>
+        <p style="margin: 0 0 0.5rem 0; color: #666;"><%= task.description %></p>
+        <div>
+          <%= link_to "編集", practices_3_1_edit_path(task), style: "color: #2196f3; text-decoration: none; margin-right: 1rem;" %>
+          <%= button_to "削除", practices_3_1_destroy_path(task), method: :delete,
+              data: { confirm: "本当に削除しますか?" },
+              style: "background: #f44336; color: white; border: none; padding: 0.25rem 0.75rem; cursor: pointer; border-radius: 4px; display: inline;" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p style="color: #666;">タスクがまだありません。新しいタスクを作成してください。</p>
+  <% end %>
+</div>

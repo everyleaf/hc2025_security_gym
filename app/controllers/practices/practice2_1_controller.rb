@@ -1,5 +1,5 @@
-class UsersController < ApplicationController
-  def new
+class Practices::Practice21Controller < ApplicationController
+  def index
     @user = User.new
   end
 
@@ -9,9 +9,9 @@ class UsersController < ApplicationController
     @user = User.new(params.require(:user).permit!)
     if @user.save
       session[:user_id] = @user.id
-      redirect_to root_path, notice: "アカウントを作成しました"
+      redirect_to practices_path, notice: "アカウントを作成しました（practice-2-1）"
     else
-      render :new, status: :unprocessable_entity
+      render :index, status: :unprocessable_entity
     end
   end
 end
