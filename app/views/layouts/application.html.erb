@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Security Gym" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header style="background: #333; color: white; padding: 1rem;">
+      <nav style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+        <h1 style="margin: 0;"><%= link_to "Security Gym タスク管理", root_path, style: "color: white; text-decoration: none;" %></h1>
+        <div>
+          <% if logged_in? %>
+            <span style="margin-right: 1rem;">ようこそ、<%= current_user.name %>さん</span>
+            <%= button_to "ログアウト", logout_path, method: :delete, style: "background: #f44336; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer;" %>
+          <% else %>
+            <%= link_to "ログイン", login_path, style: "color: white; margin-right: 1rem;" %>
+            <%= link_to "新規登録", new_user_path, style: "color: white;" %>
+          <% end %>
+        </div>
+      </nav>
+    </header>
+
+    <main style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem;">
+      <% if flash[:notice] %>
+        <div style="background: #4caf50; color: white; padding: 1rem; margin-bottom: 1rem; border-radius: 4px;">
+          <%= flash[:notice] %>
+        </div>
+      <% end %>
+
+      <% if flash[:alert] %>
+        <div style="background: #f44336; color: white; padding: 1rem; margin-bottom: 1rem; border-radius: 4px;">
+          <%= flash[:alert] %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

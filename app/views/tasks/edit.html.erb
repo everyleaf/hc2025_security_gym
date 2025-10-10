@@ -1,0 +1,32 @@
+<h2>タスクを編集</h2>
+
+<%= form_with model: @task, local: true do |f| %>
+  <% if @task.errors.any? %>
+    <div style="background: #ffebee; color: #c62828; padding: 1rem; margin-bottom: 1rem; border-radius: 4px;">
+      <h3><%= @task.errors.count %>件のエラーがあります</h3>
+      <ul>
+        <% @task.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div style="margin-bottom: 1rem;">
+    <%= f.label :title, "タイトル" %><br>
+    <%= f.text_field :title, style: "width: 100%; padding: 0.5rem; font-size: 1rem;" %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <%= f.label :description, "説明" %><br>
+    <%= f.text_area :description, rows: 5, style: "width: 100%; padding: 0.5rem; font-size: 1rem;" %>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <%= f.label :status, "ステータス" %><br>
+    <%= f.select :status, [ ["未着手", "todo"], ["進行中", "in_progress"], ["完了", "done"] ], {}, style: "width: 100%; padding: 0.5rem; font-size: 1rem;" %>
+  </div>
+
+  <%= f.submit "更新する", style: "background: #2196f3; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; cursor: pointer; margin-right: 1rem;" %>
+  <%= link_to "キャンセル", tasks_path, style: "color: #666; text-decoration: none;" %>
+<% end %>

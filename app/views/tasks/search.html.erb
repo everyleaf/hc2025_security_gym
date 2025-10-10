@@ -1,0 +1,56 @@
+<h2>検索結果</h2>
+
+<div style="margin-bottom: 2rem;">
+  <%= form_with url: search_tasks_path, method: :get, local: true do |f| %>
+    <div style="display: flex; gap: 0.5rem;">
+      <%= f.text_field :q, value: params[:q], placeholder: "タスクを検索", style: "flex: 1; padding: 0.5rem; font-size: 1rem;" %>
+      <%= f.submit "検索", style: "background: #2196f3; color: white; border: none; padding: 0.5rem 1.5rem; cursor: pointer;" %>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "← タスク一覧に戻る", tasks_path, style: "color: #2196f3; text-decoration: none; margin-bottom: 1rem; display: inline-block;" %>
+
+<% if @error_message %>
+  <div style="background: #ffebee; color: #c62828; padding: 1rem; margin-bottom: 1rem; border-radius: 4px;">
+    <%= @error_message %>
+  </div>
+<% end %>
+
+<% if @tasks && @tasks.any? %>
+  <p style="margin-bottom: 1rem;"><%= @tasks.count %>件のタスクが見つかりました</p>
+
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background: #f5f5f5;">
+        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">タイトル</th>
+        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">説明</th>
+        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">ステータス</th>
+        <th style="padding: 1rem; text-align: left; border: 1px solid #ddd;">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @tasks.each do |task| %>
+        <tr>
+          <td style="padding: 1rem; border: 1px solid #ddd;">
+            <%# 脆弱性: XSS - html_safeを使用 %>
+            <%= task.title.html_safe %>
+          </td>
+          <td style="padding: 1rem; border: 1px solid #ddd;">
+            <%# 脆弱性: XSS - rawを使用 %>
+            <%= raw task.description %>
+          </td>
+          <td style="padding: 1rem; border: 1px solid #ddd;"><%= task.status %></td>
+          <td style="padding: 1rem; border: 1px solid #ddd;">
+            <%= link_to "編集", edit_task_path(task), style: "color: #2196f3; margin-right: 1rem;" %>
+            <%= button_to "削除", task_path(task), method: :delete, data: { confirm: "本当に削除しますか？" }, style: "background: #f44336; color: white; border: none; padding: 0.25rem 0.75rem; cursor: pointer;" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% elsif params[:q].present? %>
+  <p style="text-align: center; color: #999; padding: 2rem;">検索結果が見つかりませんでした</p>
+<% else %>
+  <p style="text-align: center; color: #999; padding: 2rem;">検索キーワードを入力してください</p>
+<% end %>
