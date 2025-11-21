@@ -16,6 +16,9 @@
 
 Security GymはRails初学者がWebセキュリティの脆弱性を学ぶための実践的な教材アプリケーションです。シンプルなタスク管理機能を持ちながら、現実のWebアプリケーションで起こりうる典型的なセキュリティ脆弱性を意図的に含んでいます。
 
+<img width="640" height="600" alt="アプリTOP" src="https://github.com/user-attachments/assets/c73f757d-722b-48e6-aac8-543104857da4" />
+
+
 ## 🎯 学習目標
 
 このアプリを通して、以下のスキルを習得できます：
